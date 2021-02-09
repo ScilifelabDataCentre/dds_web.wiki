@@ -2,7 +2,7 @@
 
 * Listing in web interface
 * Web interface user authentication
-* CLI user authentication
+* CLI user authentication (old -> new)
 * CLI Upload (old -> new)
 
 

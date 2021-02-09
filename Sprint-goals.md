@@ -3,6 +3,7 @@
 * Listing in web interface
 * Web interface user authentication
 * CLI user authentication
+* CLI Upload (old -> new)
 
 
 Sprint review: 2020-02-24

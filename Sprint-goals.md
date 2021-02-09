@@ -1,9 +1,10 @@
 ## Sprint 1
 
-* Point 1 to do
-* Point 2 to do
-* Etc
+* Listing in web interface
+* Web interface user authentication
+* CLI user authentication
 
-Sprint review: **Date**
+
+Sprint review: 2020-02-24
 
 * Notes during review

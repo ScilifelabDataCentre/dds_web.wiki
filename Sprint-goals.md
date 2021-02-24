@@ -1,7 +1,6 @@
 ## Sprint 2
 
 * Listing in CLI
-* CLI Download (old -> new)
 * __Listing in web interface__
 * __Web interface user authentication__
 

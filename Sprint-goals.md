@@ -6,6 +6,7 @@
 * __Web interface user authentication__
 
 Sprint review: `2020-03-10`
+
 **Points**: ? 
 
 __Issues/Reasons for moving to next sprint__:
@@ -22,6 +23,7 @@ __Issues/Reasons for moving to next sprint__:
 * CLI Upload (old -> new)
 
 Sprint review: `2020-02-24`
+
 **Points**: 24 (CLI)
 
 __CLI__:

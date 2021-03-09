@@ -6,7 +6,7 @@
 
 Sprint review: `2020-03-10`
 
-**Points**: ? 
+**Points**: 27
 
 __Issues/Reasons for moving to next sprint__:
 

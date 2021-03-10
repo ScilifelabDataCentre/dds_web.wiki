@@ -2,7 +2,7 @@
 
 * Download in CLI (Old -> New)
 * Progress bar (Old -> New = `rich`)
-* __Listing in web interface__
+* _Listing in web interface_
 
 Sprint review: `2020-03-24`
 
@@ -14,8 +14,8 @@ Sprint review: `2020-03-24`
 ## Sprint 2
 
 * Listing in CLI
-* __Listing in web interface__
-* __Web interface user authentication__
+* _Listing in web interface_
+* _Web interface user authentication_
 
 Sprint review: `2020-03-10`
 

@@ -1,3 +1,16 @@
+## Sprint 3
+
+* Download in CLI (Old -> New)
+* Progress bar (Old -> New = `rich`)
+* __Listing in web interface__
+
+Sprint review: `2020-03-24`
+
+**Points:** 
+
+
+***
+
 ## Sprint 2
 
 * Listing in CLI
@@ -6,10 +19,18 @@
 
 Sprint review: `2020-03-10`
 
-**Points**: 27
+**Points:** 27
+
+__CLI__: 
+* Listing: `ls` command. Projects, files and folders. `rich.tree` used for display. Size display available for files and folders, not for projects (-> `info` command later).
+* Delete: `rm` command. Files, folders and all project contents. Tables display errors if there are any. 
+
+__Web Interface__:
+* Web interface login method changed to new `argon2id`.
+* Listing --> Sprint 3
 
 __Issues/Reasons for moving to next sprint__:
-
+* 
 
 ***
 
@@ -23,7 +44,7 @@ __Issues/Reasons for moving to next sprint__:
 
 Sprint review: `2020-02-24`
 
-**Points**: 24 (CLI)
+**Points:** 24 (CLI)
 
 __CLI__:
 * Increased authentication security

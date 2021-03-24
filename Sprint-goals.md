@@ -3,7 +3,7 @@
 * Encryption/Decryption
 * Progress bar for encryption/decryption
 * _Project listing in web interface_
-* 
+* Upload in web interface
 
 Sprint review: `2021-04-07`
 

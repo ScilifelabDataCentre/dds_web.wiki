@@ -1,13 +1,46 @@
+## Sprint 4
+
+* Encryption/Decryption
+* Progress bar for encryption/decryption
+* _Project listing in web interface_
+* 
+
+Sprint review: `2021-04-07`
+
+**Points: **
+
+__CLI__:
+*
+
+__Web Interface__:
+* 
+
+__Issues/Reasons for moving to next sprint__:
+*
+
+***
+
 ## Sprint 3
 
 * Download in CLI (Old -> New)
 * Progress bar (Old -> New = `rich`)
 * _Listing in web interface_
 
-Sprint review: `2020-03-24`
+Sprint review: `2021-03-24`
 
-**Points:** 
+**Points: 20** 
 
+__CLI__;
+* Improved parallel download
+* Progress bar: 1. Preparing, 2. Upload (total, summary of all files), 3. For each individual file
+* Silent mode -- only 1 and 2 visible
+
+__Web interface__:
+* Listing files
+* Listing projects -> Sprint 4
+
+__Issues/Reasons for moving to next sprint__:
+* 
 
 ***
 
@@ -17,7 +50,7 @@ Sprint review: `2020-03-24`
 * _Listing in web interface_
 * _Web interface user authentication_
 
-Sprint review: `2020-03-10`
+Sprint review: `2021-03-10`
 
 **Points:** 27
 
@@ -30,7 +63,7 @@ __Web Interface__:
 * Listing --> Sprint 3
 
 __Issues/Reasons for moving to next sprint__:
-* 
+X
 
 ***
 
@@ -42,7 +75,7 @@ __Issues/Reasons for moving to next sprint__:
 * CLI user authentication (old -> new)
 * CLI Upload (old -> new)
 
-Sprint review: `2020-02-24`
+Sprint review: `2021-02-24`
 
 **Points:** 24 (CLI)
 

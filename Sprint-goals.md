@@ -7,16 +7,17 @@
 
 Sprint review: `2021-04-07`
 
-**Points: **
+**Points: 23**
 
 __CLI__:
-*
+* Simplified structure - only threads
+* Compression and encryption performed before upload
 
 __Web Interface__:
 * 
 
 __Issues/Reasons for moving to next sprint__:
-*
+* Decryption: Upload and download kept freezing randomly, had to find the reason - a lot of work went into fixing this bug.
 
 ***
 

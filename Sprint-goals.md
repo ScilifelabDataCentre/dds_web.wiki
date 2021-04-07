@@ -17,7 +17,7 @@ __Web Interface__:
 * 
 
 __Issues/Reasons for moving to next sprint__:
-* Decryption: Upload and download kept freezing randomly, had to find the reason - a lot of work went into fixing this bug.
+* Decryption - Upload and download kept freezing randomly, had to find the reason --> a lot of work went into fixing this bug.
 
 ***
 

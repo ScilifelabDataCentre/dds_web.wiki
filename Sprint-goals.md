@@ -1,3 +1,25 @@
+## Sprint 5
+
+* Contact facilities
+* _Encryption/Decryption_
+* Key handling
+* _Upload in web interface_
+
+Sprint review: `2021-04-21`
+
+**Points: **
+
+__CLI__:
+* 
+
+__Web Interface__:
+* 
+
+__Issues/Reasons for moving to next sprint__:
+*
+
+***
+
 ## Sprint 4
 
 * Encryption/Decryption
@@ -18,6 +40,7 @@ __Web Interface__:
 
 __Issues/Reasons for moving to next sprint__:
 * Decryption - Upload and download kept freezing randomly, had to find the reason --> a lot of work went into fixing this bug.
+* Upload in web interface - 
 
 ***
 

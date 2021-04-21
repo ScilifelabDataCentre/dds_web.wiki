@@ -31,11 +31,14 @@ Sprint review: `2021-04-21`
 **Points: 25 **
 
 __CLI__:
-* Enryption and Decryption
+* Encryption and Decryption
 * Contact facilities
 
 __Web Interface__:
 * 
+
+Description of what is needed - consultant 
+Uppdragsbeskrivning
 
 __Issues/Reasons for moving to next sprint__:
 * Key handling - Have started looking into KMSs but there were other more pressing matters to handle before fixing secure key handling, sensitive data will not be handled now, and we still need to get a security consultant -- should give us tips etc on how to best do it. Would waste time if spent more.

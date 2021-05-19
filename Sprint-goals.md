@@ -1,10 +1,11 @@
-## Sprint 6
+## Sprint 7
 
-* Meetings with facilities
-* Give facilities system information
 * Start testing
+* Help facilities with issues
+* Book Mid-testing meetings
+* Get invoicing information from Safespring
 
-Sprint review: `2021-05-05`
+Sprint review: `2021-05-19`
 
 **Points: **
 
@@ -16,6 +17,16 @@ __Web Interface__:
 
 __Issues/Reasons for moving to next sprint__:
 * 
+
+***  
+
+## Sprint 6
+
+* Meetings with facilities
+* Give facilities system information
+* Start testing
+
+Sprint review: `2021-05-05`
 
 ***
 
@@ -36,9 +47,6 @@ __CLI__:
 
 __Web Interface__:
 * 
-
-Description of what is needed - consultant 
-Uppdragsbeskrivning
 
 __Issues/Reasons for moving to next sprint__:
 * Key handling - Have started looking into KMSs but there were other more pressing matters to handle before fixing secure key handling, sensitive data will not be handled now, and we still need to get a security consultant -- should give us tips etc on how to best do it. Would waste time if spent more.

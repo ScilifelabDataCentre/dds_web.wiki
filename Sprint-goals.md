@@ -1,3 +1,49 @@
+## Sprint 11
+
+* 
+
+Sprint 
+*** 
+
+## Sprint 10
+
+* Invoicing setup
+
+Sprint review: `2021-06-30`
+
+__General__:
+* Added a `minor tasks` column to the board where I put tasks that need to be done at some point but that shouldn't take too much time and doesn't require me or Senthil --> Can get help from NGI (e.g. Erik, their summer student) with this, when they have time
+
+__CLI__:
+* Project listing now has `--usage` option to display GBHours and approximate cost
+
+__Web Interface__:
+* Scheduled functions:
+    * Performing invoicing (currently: get safespring info - just one file but will be api call, calculate total gbhours from db, calculate percentage of gbhours in unit row, multiply percentage with cost --> this will result in exact cost covered, nothing more nothing less) once a month (?)
+    * Delete rows in versions table once a month if they have been invoiced and deleted more than a month ago
+
+__Issues/Reasons for moving to next sprint__:
+* 
+
+***
+
+## Sprint 9
+
+* IT Security discussions on Crypto key idea
+
+Sprint review: `2021-06-16`
+
+*** 
+
+## Sprint 8
+
+* Testing
+* Getting NGI involved in tasks
+
+Sprint review: `2021-06-02`
+
+*** 
+
 ## Sprint 7
 
 * Start testing

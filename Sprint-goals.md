@@ -5,7 +5,15 @@
 * Make a priority list for what needs to be done and 
 * Continue with invoicing setup - create files? 
 
-Sprint review: `2021-`
+Sprint review: `2021-07-14` (Everyone on vacation? Sprint meeting with Senthil and the others working)
+
+__General__:
+
+__CLI__:
+
+__Web Interface__:
+
+__Issues/Reasons for moving to next sprint__:
 
 *** 
 

@@ -1,4 +1,4 @@
-__Moved to Confluence page.__
+_Moved to Confluence page._
 
 ## Sprint 11
 

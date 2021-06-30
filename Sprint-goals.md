@@ -1,8 +1,12 @@
 ## Sprint 11
 
-* 
+* Talk to suggested consultant
+* Senthil comes back - update him
+* Make a priority list for what needs to be done and 
+* Continue with invoicing setup - create files? 
 
-Sprint 
+Sprint review: `2021-`
+
 *** 
 
 ## Sprint 10
@@ -23,7 +27,7 @@ __Web Interface__:
     * Delete rows in versions table once a month if they have been invoiced and deleted more than a month ago
 
 __Issues/Reasons for moving to next sprint__:
-* 
+* Site `sto4` went down soon 2 weeks ago - affects the `intra1` project, not the rest. Have given the others the `alphatest` project keys so that we can still upload (`sto2`). Have contacted Fredric to move `intra1` to something else, e.g. also to `sto2`.
 
 ***
 

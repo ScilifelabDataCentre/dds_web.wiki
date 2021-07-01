@@ -11,7 +11,7 @@ The board consists of 10 columns:
 * Review/QA 
 * Closed
 
-The `Ice Box`, `Minor tasks`, `Product Backlog` and `Sprint Backlog` are ordered with the highest priority tasks at the top (which should also be marked as `must have`, see `Labels` at the bottom of this page) and the lowest priority tasks at the bottom (which should be marked as `could have`). 
+The `Ice Box`, `Minor tasks`, `Product Backlog` and `Sprint Backlog` are ordered with the highest priority cards at the top (which should also be marked as `must have`, see `Labels` at the bottom of this page) and the lowest priority cards at the bottom (which should be marked as `could have`). 
 
 ## New Issues
 Unsorted newly created issues.
@@ -20,13 +20,13 @@ Unsorted newly created issues.
 Low priority Issues and suggestions that do not need to be addressed in the near future. _The cards should be labeled appropriately and sorted according to priority level, with the highest priority cards being placed at the top._
 
 ## Epics
-All epics - Major user stories defining the project. The epics have labels on them to show which label you and Epic number you should mark the other tags with. 
+All epics - Major user stories defining the project. The epics have labels on them to show which label you and Epic number you should mark the other tags with. Don't add cards to this column.
 
 ## Minor tasks
-Smaller tasks _not_ requiring a lot of time/effort to fix (a few hours work at the most). This column is mainly meant for NGI so that they can pick small but important tasks when they have time. _The cards should be labeled appropriately and sorted according to priority level, with the highest priority cards being placed at the top._
+Smaller tasks _not_ requiring a lot of time/effort to fix (a few hours work in total at the most). This column is mainly meant for those aiming to help out so that they can pick small but important tasks when they have time. _The cards should be labeled appropriately and sorted according to priority level, with the highest priority cards being placed at the top._
 
 ## Product Backlog
-All planned tasks. The tasks in this column are not currently being worked on, but will be at some point. _The cards should be labeled appropriately and sorted according to priority level, with the highest priority cards being placed at the top._
+All planned tasks. The cards in this column are not currently being worked on, but will be at some point. _The cards should be labeled appropriately and sorted according to priority level, with the highest priority cards being placed at the top._
 
 ## Sprint Backlog
 Cards from the **Product Backlog** and **Minor tasks** are placed here when they have been assigned to a specific sprint (make sure to assign the card to the sprint). Each sprint starts with the team estimating which tasks they should be able to finish within the two week sprint. These (and only these) cards are worked on during the sprint. The cards in the Sprint Backlog are not currently worked on but should be finished before the sprint ends - if there are cards left in the sprint backlog that have not been addressed, they are moved back to the product backlog and a new sprint planning is done. This may result in the same cards being chosen. The goal during each sprint is for all cards to be finished. If that is not the case (specially when a card is moved to the next sprint multiple times) the team needs to reevaluate, discuss potential problems, and possibly split the card into multiple parts. _The cards should be labeled appropriately and sorted according to priority level, with the highest priority cards being placed at the top._

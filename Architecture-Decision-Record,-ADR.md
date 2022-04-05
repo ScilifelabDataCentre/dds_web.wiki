@@ -1,5 +1,7 @@
 # Framework: Flask
 
+**Date:** 2019 / 2020
+
 In the beginning of development the Python web framework Tornado was used, mainly due to it being used within other applications developed by the SciLifeLab Data Centre. However, it was later investigated whether Tornado was the best choice of framework for the Data Delivery System. The final choice was between Tornado and the microframework Flask. 
 
 ## Pros
@@ -23,32 +25,49 @@ Since Flask is flexible and simple, extensions provide a large variety of functi
 
 Ref: [Python’s Frameworks Comparison: Django, Pyramid, Flask, Sanic, Tornado, BottlePy and More](https://www.netguru.com/blog/python-frameworks-comparison )
 
+***
+
 # Database: Relational - MariaDB
+
+**Date:** 2020
+
 The initial database used in the beginning of the development was the non-relational CouchDB. Later it was investigated whether this was the best approach or whether a relational database was better for the systems purposes. 
 
 A relational database was eventually chosen for the Data Delivery System. The main motivation behind this is that we are forced to keep it structured and that it, when used in the correct way, can be more efficient than a non-relational database. Also, the security and data integrity are important aspects. MariaDB was chosen (rather than e.g. MySQL) as the relational database because of it’s query performance and that it provides many useful features not available in other relational databases.
 
 Ref: [SQL vs NoSQL Exact Difference](https://www.softwaretestinghelp.com/sql-vs-nosql/)
 
-# Password Authentication: Argon2id
-Since the Data Delivery System is aimed at handing large amounts of sensitive information, it’s important that the access to the system is controlled and validated in a secure manner. Simply hashing the passwords and saving the results is certainly not enough to guarantee this level of security, nor is salting the passwords before hashing. To handle the user accounts passwords, the algorithms `Scrypt` , `Bcrypt`  and `Argon2`  were discussed. These also include steps such as salting etc. however they include additional steps, making them more resistant to multiple types of attacks, and are considered to be secure key derivation functions.
+***
 
-In the Alpha Version of the Data Delivery System, `Scrypt` is used via the Python `cryptography` package. The change has now been made to `Argon2`. Both `Scrypt` and `Argon2` are cryptographically secure KDFs, however `Argon2` is generally recommended over `Scrypt` since it's ASIC (specialized hardware) resistant and GPU (graphics cards) resistant, and has a better password cracking resistance than the other KDFs for similar configuration parameters for CPU and RAM usage. [KDF Info](https://wizardforcel.gitbooks.io/practical-cryptography-for-developers-book/content/mac-and-key-derivation/modern-key-derivation-functions.html)
+# Password Authentication: Argon2id
+
+**Date:** 2021
+
+Since the Data Delivery System is aimed at handing large amounts of sensitive information, it’s important that the access to the system is controlled and validated in a secure manner. Simply hashing the passwords and saving the results is certainly not enough to guarantee this level of security, nor is salting the passwords before hashing. To handle the user accounts passwords, the algorithms `Scrypt` , `Bcrypt`  and `Argon2`  were discussed. These also include steps such as salting etc., however, they include additional steps, making them more resistant to multiple types of attacks, and are considered to be secure key derivation functions.
+
+In the Alpha Version of the Data Delivery System, `Scrypt` was used via the Python `cryptography` package. The change has now been made to `Argon2`. Both `Scrypt` and `Argon2` are cryptographically secure KDFs, however `Argon2` is generally recommended over `Scrypt` since it's ASIC (specialized hardware) resistant and GPU (graphics cards) resistant, and has a better password cracking resistance than the other KDFs for similar configuration parameters for CPU and RAM usage. [KDF Info](https://wizardforcel.gitbooks.io/practical-cryptography-for-developers-book/content/mac-and-key-derivation/modern-key-derivation-functions.html)
 
 Ref:
 * [Scrypt - Practical Cryptography for Developers](https://wizardforcel.gitbooks.io/practical-cryptography-for-developers-book/content/mac-and-key-derivation/scrypt.html)
 * [Bcrypt - Practical Cryptography for Developers](https://wizardforcel.gitbooks.io/practical-cryptography-for-developers-book/content/mac-and-key-derivation/bcrypt.html)
 * [Argon2 - Practical Cryptography for Developers](https://wizardforcel.gitbooks.io/practical-cryptography-for-developers-book/content/mac-and-key-derivation/argon2.html)
 
-
-_More information coming_
+***
 
 # Compression check: Zstandard
+
+**Date:** 2020
+
 Gzip (GNU zip ) is one of the most popular compression algorithms and is suitable for compression of data streams, is supported by all browsers and comes as a standard in all major web servers. However, while gzip provides a good compression ratio , it is very slow compared to other algorithms. Since there is a variety of different compression algorithms it became unreasonable to test every alternative. Instead, prior knowledge about the algorithm Zstandard  lead to the choice of comparing gzip with Zstandard. 
 
 To test the usefulness of the two options, they were tested in the processing chain together with the chosen encryption algorithm. The encryption speed using ChaCha20-Poly1305 (in mentioned case tested on a 109 MB file) is around 600 MB/s , but when adding compression as a preceding step, the speed was less than 3 MB/s and the compression ratio 3,25. Since the delivery system will be dealing with huge files, it’s important that the processing is efficient, and therefore that the chosen algorithms are fast. Due to this, Zstandard was tested with the same chunk size, resulting in a speed of 119 MB/s and a compression ratio of 3,1. Since Zstandard gave approximately the same compression ratio in a fraction of the time, Zstandard was chosen as the algorithm to be implemented within the Data Delivery System. 
 
+***
+
 # Encryption location: Local
+
+**Date:** 2020
+
 The optimal way of delivering the data to the owners would be to perform encryption- and decryption in-transit, thereby decreasing the amount of memory required locally and possibly the total delivery time. However, there have been some difficulties finding a working solution for this, including that the crypt4gh Python package used in the beginning of the development did not support it. On further investigation and contact with Safespring, we learned:
 * Server-side encryption (and server-side stored keys) is technically possible on Safespring S3 storage but Safespring has chosen to not activate that function. 
 * Most of the S3- and Boto clients that Safespring uses, e.g. the bash cli s3cmd, goes through GPG  which performs the encryption before uploading the files. GPG/PGP makes it possible to encrypt using one key and decrypt using one or more other keys. This enables a more automated process but does not simplify for us or contribute with anything useful to the delivery system. 
@@ -56,7 +75,12 @@ The optimal way of delivering the data to the owners would be to perform encrypt
 
 Due to this, encryption is performed locally before upload to the S3 storage. 
 
+*** 
+
 # Encryption algorithm: ChaCha20-Poly1305
+
+**Date:** 
+
 In the KTH SciLifeLab Use Case report it was stated that encryption within the Data Delivery System would be performed with the crypt4gh tool, the current cryptographic standard for genomics and health developed by the Global Alliance for Genomics and Health (GA4GH).  Although there are many advantages of using this file format, there are a number of different disadvantages that needed to be looked at and solved:
 * Does not protect against insertions, deletions or reordering. The MACs represent a block each, not the entire file [20]. 
 * Does not provide any way of authenticating the files – the sending and receiving parties identities cannot be proven. The reader cannot know who has encrypted and sent the file, and the writer cannot know who decrypts and reads the file. 

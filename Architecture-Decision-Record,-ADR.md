@@ -141,7 +141,7 @@ _Compression ratio is defined as the uncompressed size divided by the compressed
 
 ***
 
-# File Integrity Guarantee: Nonce Incrementation
+# File Integrity Guarantee: Nonce Incrementation and verification after download
 
 **Date:** 2020
 
@@ -181,3 +181,76 @@ Ref: ["Encrypting a set of related messages"](https://libsodium.gitbook.io/doc/s
 **Date:** 2021
 
 When processing the files, a checksum is automatically created representing the entire file, and saved in the database. During download, the user has the option of specifying the `--verify-checksum` option which verifies that the checksum generated after download, decryption and decompression is identical to the one saved in the database during upload. There is a small risk of hash collisions, however this risk is extremely small, specially with the checks explained above.  
+
+***
+
+# User Roles: Super Admin, Unit Admin, Unit Personnel, Researcher (incl. Project Owner)
+
+**Date:** 2021-09-14
+
+## Super Admin (DC)
+
+* Manage: Add, Remove, Edit
+   * Unit (instances)
+   * Users
+ 
+## Unit Admin
+* Unit Personnel Permissions
+* Manage: Add, Add to project, Remove from project, Remove account, Change permissions
+    * Unit Admin
+    * Unit User
+
+## Unit Personnel
+* Project Owner Permissions
+* Upload
+* Delete
+
+## Research Account
+* Remove own account
+* List
+* Download
+
+### Project Owner
+* Research User Permissions
+* Manage: Invite, Add to project, Remove from project, Remove account, Change permissions
+    * Project Owners
+    * Research Users
+ 
+*** 
+
+# Two Factor Authentication Default: HOTP via email
+
+**Date:** 2021-12-01
+
+Initially, TOTP was implemented as the Two Factor Authentication. Authentication apps such as Authy or Google Authenticator could be set up and used to identify a user. However, due to some technical difficulties for some users, it was decided that we need to allow 2FA via mail as a default. Therefore, we will use email 2FA (using HOTP) as a default. 2FA with authenticator apps (with TOTP) will be implemented at some point and the users will be able to choose which method they want to use.
+
+*** 
+
+# Action Logging: Structured Logging
+
+**Date:** 2022-01-12
+
+Structured logging should be implemented on the action logging first - the logging which saves when a user tries to perform a specific action e.g. upload/download/list/auth/rm etc.
+
+The information required to be logged: username, action, result (failed/successful), time, project in which the action was attempted.
+When the action logs have been fixed we will discuss whether or not this will be implemented in the general logging as well, such as debugging and general system info.
+
+Example: ["Structured Logging"](https://newrelic.com/blog/how-to-relic/python-structured-logging)
+
+*** 
+
+# Requirements Versions: Not pinned
+
+**Date:** 2022-03-01
+
+We will not pin the requirement versions. If at some point something stops working we will look into it then and update the requirements then. This will simplify the installation for the users which is one of our priorities.
+
+***
+
+# `--username` option: Remove
+
+**Date:** 2022-03-02
+
+Previously there was a --username option for all commands where the user could specify the username. It was decided to remove this. When using dds auth login command, either the existing encrypted token will be used or the user will be prompted to fill in the username and password.
+
+***

@@ -18,9 +18,6 @@ In the beginning of development the Python web framework Tornado was used, mainl
 |-------------------------------------------------------------|---------------------------------------------------------------|
 | No built-in support for user authentication (-> extensions) | Not as many online resources                                  |
 | Efficiency can be affected by extensions                    | No built-in support for REST API                              |
-|                                                             |                                                               |
-|                                                             |                                                               |
-|                                                             |                                                               |
 
 Since Flask is flexible and simple, extensions provide a large variety of functionalities including REST API support, it has an integrated testing system and there is more online support than for Tornado, Flask was chosen as the better option for the Data Delivery System framework. The built-in asynchronicity in Tornado is not an important feature since the system will not be used by thousands of users at a given time.
 

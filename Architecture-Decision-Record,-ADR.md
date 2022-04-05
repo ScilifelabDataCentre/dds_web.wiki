@@ -115,7 +115,7 @@ ChaCha20-Poly1305 is a stream cipher and is the algorithm used within the crypt4
 **Disadvantages**
 * Not the general standard
 * Has not undergone as much cryptanalysis as AES and may therefore be vulnerable to attacks which are currently unknown 
-* To our knowledge, it is not available within the WebCrypto API, used for client side encryption in the browser. Therefore, AES may still need to be implemented within the web interface.
+* May not be available for encryption of files uploaded via the web interface. T
 
 During these comparisons we found that the advantages of ChaCha20-Poly1305 overweighed the advantages of using AES-256-GCM. Since files delivered within the system can be huge, it is important to choose a format or algorithm which has a high message size limit, is as fast and secure as possible for all file sizes, and has the least possible risk of implementation error. ChaCha20 fulfills this, and is in addition supported by both the Global Alliance for Genomics and Health, and IETF secure network protocols. Although ChaCha20 is not the general encryption standard, it is becoming increasingly more used, becoming favored over AES in certain aspects and so far cryptanalysis have not (to our knowledge) found any vulnerabilities that are deal-breakers. The ”issue” regarding client-side encryption in the browser for the web interface may not be an issue since client-side encryption in browsers are generally not recommended. In addition, it is not decided whether or not the files uploaded via the web interface will be encrypted or if the users attempting this will be directed to the CLI when handling any type of sensitive data. These points are still under investigation and discussion. However, if encryption in the browser would be decided, this could be solved in one of the following ways: 
 * HTTPS will be used, which is secured via TLS. If TLS is deemed to give enough protection to the uploaded data from the browser to the server, ChaCha20 encrypts the files once they have reached the server and uploads them to Safespring S3 in a similar way as the CLI. 
@@ -125,13 +125,27 @@ Due to this, ChaCha20-Poly1305 was chosen as the encryption algorithm within the
 
 Ref: [ChaCha20 and Poly1305 for IETF Protocols](https://tools.ietf.org/html/rfc7539)
 
+***
+
 # Size of file chunks: 64 KiB
+
+**Date:** 2020
+
 Compression and encryption is performed in a streamed manner to avoid reading large files completely in memory. This is performed by reading the file in chunks, and the size of the chunks affect the speed of the algorithms, their memory usage, and the final size of the compressed and encrypted files. 
 
 To find the optimal chunk size, a 33 GB file was compressed and encrypted using the chosen algorithms (Zstandard and ChaCha20-Poly1305) after reading the file in different sized chunks ranging from 4 KiB to 500 KiB. 64 KiB was chosen since the memory required for the operations increases after 64 KiB, without any significant gain in speed or compression ratio.
 
+![2020-06-10_17-009_33GB_zstandard-level4_chacha20poly1305](https://user-images.githubusercontent.com/35953392/161818221-2b105fbf-c507-4c87-8783-318ed5b76edb.png)
+
+_Compression ratio is defined as the uncompressed size divided by the compressed size, however, in this case the overhead of the encryption algorithm is also included. Thus here the compression ratio is calculated as the uncompressed size divided by the final size (compressed and encrypted)._
+
+***
+
 # File Integrity Guarantee: Nonce Incrementation
-The Crypt4GH format encrypts the files in blocks of 64 KiB , after which each data blocks unique nonce, ciphertext and MAC are saved to the c4gh file. This guarantees the integrity of the data blocks, however it does not guarantee the integrity of the entire file, and it is therefore possible that some blocks are rearranged, duplicated or missing, without the recipient knowing. Although we have chosen to not use the Crypt4GH format within the delivery system, we do use the same cipher (ChaCha20-Poly1305) and (since we cannot read huge files in memory) we have chosen to read the files in equally sized chunks. Therefore the integrity issue can potentially give problems for the delivery system.
+
+**Date:** 2020
+
+The Crypt4GH format encrypts the files in blocks of 64 KiB, after which each data blocks unique nonce, ciphertext and MAC are saved to the c4gh file. This guarantees the integrity of the data blocks, however it does not guarantee the integrity of the entire file, and it is therefore possible that some blocks are rearranged, duplicated or missing, without the recipient knowing. Although we have chosen to not use the Crypt4GH format within the delivery system, we do use the same cipher (ChaCha20-Poly1305) and (since we cannot read huge files in memory) we have chosen to read the files in equally sized chunks. Therefore the integrity issue can potentially give problems for the delivery system.
 
 As described in the following sections, the file integrity checks performed within the Data Delivery System are: 
 * Automatically using Boto3 as described above
@@ -140,7 +154,7 @@ As described in the following sections, the file integrity checks performed with
 * The MACs generated during encryption and verified during decryption
 
 ## File integrity check after upload and download
-Initially, a file md5 checksum was generated during file processing. After upload, the checksum was compared to the ETag for the S3 object, indicating if the complete files had been uploaded. However, this method did not work for multipart uploads - files larger than 5 MB. On investigation of this, an GitHub issue was found , which addresses the issue: 
+Initially, a file md5 checksum was generated during file processing. After upload, the checksum was compared to the ETag for the S3 object, indicating if the complete files had been uploaded. However, this method did not work for multipart uploads - files larger than 5 MB. On investigation of this, an GitHub issue was found, which addresses the issue: 
 
 > ”[…] the md5 is only equal to the ETag under certain circumstances (i.e. non multipart upload).
 Boto3 does not integrity check the md5 of the entire file for multipart uploads, but it does send an md5 header for each part that is uploaded when doing a multipart upload such that if there is an md5 mismatch in any of the parts, it will retry the request until it is correct.
@@ -149,15 +163,21 @@ That is probably the best we can do while still doing the transfer efficiently b
 Due to this, no checksum verification is used during the upload. However, the file integrity is checked by the Data Delivery System in other ways, as described below.
 
 ## File integrity guarantee via compression/decompression
-The Python Zstandard package used in the Data Delivery System allows the user to specify write_checksum = True which results in a checksum of the compressed data being saved in the compressed file. We have not yet determined the exact process of this (e.g. if it updates the checksum for each chunk resulting in one for the entire file or if it saves each chunks checksum), however this is under investigation. None the less, this (at the least) provides an integrity assurance of the 64 KiB chunks, since decompression will fail if the checksums do not match. This protects the data recipient from any corrupted (and possibly harmful) files. However, files which are already in a compressed format will not be compressed by the Data Delivery System. At this time, there is no corresponding checksum generation or check for these files. This is being discussed and may be implemented in future versions of the system.
+The Python Zstandard package used in the Data Delivery System allows the user to specify write_checksum = True which results in a checksum of the compressed data being saved in the compressed file. We have not yet determined the exact process of this (e.g. if it updates the checksum for each chunk resulting in one for the entire file or if it saves each chunks checksum), however this is under investigation. None the less, this (at the least) provides an integrity assurance of the 64 KiB chunks, since decompression will fail if the checksums do not match. This protects the data recipient from any corrupted (and possibly harmful) files. However, files which are already in a compressed format will not be compressed by the Data Delivery System. 
 
 ## File integrity guarantee via encryption/decryption
-One solution to the integrity guarantee issue is to generate an additional checksum, representing the entire file, but for security reasons it is recommended to let the checksum generation be handled by (and in connection to) the encryption algorithm. Another solution  is to generate a random nonce, and increment it for each block [25]. In this case the decryption only needs to know the first blocks nonce, and then increments it in the same way as the encryption until the end of the file. If the decryption of a block fails - the file has been altered. 
+One solution to the integrity guarantee issue is to generate an additional checksum, representing the entire file, but for security reasons it is recommended to let the checksum generation be handled by (and in connection to) the encryption algorithm. Another solution is to generate a random nonce, and increment it for each block [25]. In this case the decryption only needs to know the first blocks nonce, and then increments it in the same way as the encryption until the end of the file. If the decryption of a block fails - the file has been altered. 
 
 Since the nonces are regarded as public knowledge, the incrementation of the nonces do not decrease security - it may on the other hand increase the security: unique nonces for each data block is vital to the cryptographic security and generating a random nonce for each data block increases the risk of nonce reuse. Incrementing the nonces however mean that 2^96 (for 96 bit nonces as used in ChaCha20-Poly1305) data blocks can be encrypted before nonce reuse – 2^96×64×1024×8≈5.2 ×10^21  terrabytes (TB). This number may even be higher, since ChaCha20 itself adds and increments 4 bytes to the user-specified nonce. None the less, it’s safe to say that files of this size will not exist. An extra advantage to the nonce incrementation option is that only the first nonce needs to be saved, reducing the encryption overhead by 128 bits per data block. 
 
 One problem with this solution is that, although we guarantee the order of the data blocks, we don’t know if all the data blocks are present – blocks at the end of the file may be missing without us knowing. Due to this, we also save the last nonce to the file. If decryption reaches the last nonce, the files integrity is proven, if not – something has gone wrong. 
 
-Finally, as stated in the introduction of this section, the ChaCha20-Poly1305 (more specifically the Poly1305 authenticator) algorithm produces a message authentication code (MAC) during encryption of each chunk. This MAC is automatically  saved to the file together with the ciphertext . When decryption is performed, each MAC is automatically authenticated by the Poly1305 prior to the decryption process. Thus, if a MAC validation fails (the file chunk is corrupted or the key is not correct), decryption is not performed. This process thereby provides confidentiality of the data, confirms its integrity and provides a guarantee for the data recipient that it is not exposed to any corrupted data.
+Finally, as stated in the introduction of this section, the ChaCha20-Poly1305 (more specifically the Poly1305 authenticator) algorithm produces a message authentication code (MAC) during encryption of each chunk. This MAC is automatically saved to the file together with the ciphertext . When decryption is performed, each MAC is automatically authenticated by the Poly1305 prior to the decryption process. Thus, if a MAC validation fails (the file chunk is corrupted or the key is not correct), decryption is not performed. This process thereby provides confidentiality of the data, confirms its integrity and provides a guarantee for the data recipient that it is not exposed to any corrupted data.
 
 Ref: ["Encrypting a set of related messages"](https://libsodium.gitbook.io/doc/secret-key_cryptography/encrypted-messages)
+
+## Checksum verification after download, decryption and decompression
+
+**Date:** 2021
+
+When processing the files, a checksum is automatically created representing the entire file, and saved in the database. During download, the user has the option of specifying the `--verify-checksum` option which verifies that the checksum generated after download, decryption and decompression is identical to the one saved in the database during upload. There is a small risk of hash collisions, however this risk is extremely small, specially with the checks explained above.  

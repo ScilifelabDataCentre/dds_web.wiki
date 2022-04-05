@@ -79,9 +79,9 @@ Due to this, encryption is performed locally before upload to the S3 storage.
 
 # Encryption algorithm: ChaCha20-Poly1305
 
-**Date:** 
+**Date:** 2020
 
-In the KTH SciLifeLab Use Case report it was stated that encryption within the Data Delivery System would be performed with the crypt4gh tool, the current cryptographic standard for genomics and health developed by the Global Alliance for Genomics and Health (GA4GH).  Although there are many advantages of using this file format, there are a number of different disadvantages that needed to be looked at and solved:
+In the KTH SciLifeLab Use Case report it was stated that encryption within the Data Delivery System would be performed with the crypt4gh tool, the current cryptographic standard for genomics and health developed by the Global Alliance for Genomics and Health (GA4GH).  Although there are many advantages of using this file format, there are a number of different disadvantages:
 * Does not protect against insertions, deletions or reordering. The MACs represent a block each, not the entire file [20]. 
 * Does not provide any way of authenticating the files – the sending and receiving parties identities cannot be proven. The reader cannot know who has encrypted and sent the file, and the writer cannot know who decrypts and reads the file. 
 * Although the possibility of file access by multiple users and random access is useful in many cases, for delivery purposes these features are not important and do not help.
@@ -119,9 +119,9 @@ ChaCha20-Poly1305 is a stream cipher and is the algorithm used within the crypt4
 
 During these comparisons we found that the advantages of ChaCha20-Poly1305 overweighed the advantages of using AES-256-GCM. Since files delivered within the system can be huge, it is important to choose a format or algorithm which has a high message size limit, is as fast and secure as possible for all file sizes, and has the least possible risk of implementation error. ChaCha20 fulfills this, and is in addition supported by both the Global Alliance for Genomics and Health, and IETF secure network protocols. Although ChaCha20 is not the general encryption standard, it is becoming increasingly more used, becoming favored over AES in certain aspects and so far cryptanalysis have not (to our knowledge) found any vulnerabilities that are deal-breakers. The ”issue” regarding client-side encryption in the browser for the web interface may not be an issue since client-side encryption in browsers are generally not recommended. In addition, it is not decided whether or not the files uploaded via the web interface will be encrypted or if the users attempting this will be directed to the CLI when handling any type of sensitive data. These points are still under investigation and discussion. However, if encryption in the browser would be decided, this could be solved in one of the following ways: 
 * HTTPS will be used, which is secured via TLS. If TLS is deemed to give enough protection to the uploaded data from the browser to the server, ChaCha20 encrypts the files once they have reached the server and uploads them to Safespring S3 in a similar way as the CLI. 
-* If an extra layer of security is needed, encryption can be performed in the browser using AES-GCM. In this case, files smaller than the web interface size cap will also be encrypted using AES-GCM in the CLI. Information on the algorithm used per specific file will be added to the database. Since only smaller files will be able to be uploaded and downloaded through the web interface, the files encrypted with ChaCha20 will not be a problem since they would have needed to be downloaded through the CLI regardless of used encryption algorithm.
+* If an extra layer of security is needed, encryption can be performed in the browser using AES-GCM. Information on the algorithm used per specific file will be added to the database. 
 
-Due to this, ChaCha20-Poly1305 was chosen as the encryption algorithm within the Data Delivery System. The algorithm description does not include how the data encryption key will be distributed in a secure manner – this will be handled in a similar way to the Crypt4GH format, but the public keys will be signed and uploaded to the database and not saved within the files.
+Due to this, ChaCha20-Poly1305 was chosen as the encryption algorithm within the Data Delivery System. The algorithm description does not include how the data encryption key will be distributed in a secure manner – this will be handled in a similar way to the Crypt4GH format, but the public keys will be uploaded to the database and not saved within the files.
 
 Ref: [ChaCha20 and Poly1305 for IETF Protocols](https://tools.ietf.org/html/rfc7539)
 
